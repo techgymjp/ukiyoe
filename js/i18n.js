@@ -76,9 +76,12 @@ const I18N = (() => {
     foot: 'All prints are public-domain (CC0) works from The Metropolitan Museum of Art, separated into blocks by color.',
     privacy: 'Privacy Policy', adPrivacy: 'Ad settings', back: 'Back to Title',
     howtoBody: HOWTO, zukanNote: 'Every print you finish appears here.',
-    pause: 'Paused', resume: 'Resume',
+    pause: 'Paused', resume: 'Resume', playStore: 'Android app (Google Play)',
   };
   function apply() {
+    // Android アプリの中では、自分自身のストアへのリンクは出さない
+    const cap = window.Capacitor;
+    if (cap && cap.isNativePlatform && cap.isNativePlatform()) document.querySelectorAll('.store-link').forEach(e => e.remove());
     document.documentElement.lang = lang;
     if (en) {
       document.querySelectorAll('[data-i18n]').forEach(e => { const h = HTML[e.dataset.i18n]; if (h != null) e.innerHTML = h; });
