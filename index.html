@@ -33,7 +33,7 @@
       </div>
       <p class="hiscore" id="hiscore"></p>
       <p class="howto-link"><button class="btn" id="btn-howto" data-i18n="howto">遊び方</button> <button class="btn" id="btn-zukan2" data-i18n="zukan">図鑑</button></p>
-      <p class="lang-link"><a href="#" class="lang-toggle">English</a></p>
+      <p class="lang-link"><select class="lang-select" aria-label="Language"><option>日本語</option></select></p>
       <p class="store-link"><a href="https://play.google.com/store/apps/details?id=jp.techgym.ukiyoe" target="_blank" rel="noopener" data-i18n="playStore">Android アプリ版（Google Play）</a></p>
     </div>
     <footer class="foot"><span data-i18n="foot">作品はすべてメトロポリタン美術館が公開するパブリックドメイン（CC0）の原画を色分解して版にしています。</span>
@@ -71,7 +71,7 @@
 </section>
 
   <section id="screen-work" class="screen">
-    <div class="stage-wrap"><canvas id="cv"></canvas><div id="toast"></div><button class="pausebtn" id="btn-pause" aria-label="一時停止" data-i18n-label="pause">❚❚</button></div>
+    <div class="stage-wrap"><canvas id="cv" dir="ltr"></canvas><div id="toast"></div><button class="pausebtn" id="btn-pause" aria-label="一時停止" data-i18n-label="pause">❚❚</button></div>
     <aside id="panel" class="panel"></aside>
   </section>
 
@@ -96,6 +96,21 @@
 
 <script src="js/ads-config.js"></script>
 <script src="js/build-info.js"></script>
+<script src="lang/ja.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/it.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/id.js"></script>
+<script src="lang/ru.js"></script>
+<script src="lang/vi.js"></script>
+<script src="lang/tr.js"></script>
+<script src="lang/th.js"></script>
+<script src="lang/ar.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/util.js"></script>
 <script src="js/designs.js"></script>

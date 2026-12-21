@@ -1,6 +1,11 @@
 // 15 言語のストア画像を作る：スクリーンショット（日本語・英語以外）とフィーチャーグラフィック（全言語）
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const ROOT = '/home/user/ukiyoe/fastlane/metadata/android';
+const ROOT = '/home/user/ukiyoe/docs/store/play';
+const CODE = { 'ja-JP': 'ja', 'en-US': 'en', 'es-419': 'es', 'pt-BR': 'pt', 'de-DE': 'de', 'fr-FR': 'fr', 'it-IT': 'it', 'ko-KR': 'ko', 'zh-TW': 'zh-TW', id: 'id', 'ru-RU': 'ru', vi: 'vi', 'tr-TR': 'tr', th: 'th', ar: 'ar' };
+const JA_EN = {
+  'ja-JP': ['北斎の<em>浮世絵</em>を<br>自分で摺る', '版を摺る<em>順番</em>を見抜く<br>木版画パズル', 'ばれんでこすって<br>色を摺り重ねる', '北斎・広重・歌麿・写楽<br><em>名作浮世絵</em> 全20図', '摺り上げた浮世絵は<br><em>図鑑</em>に集まる'],
+  'en-US': ['Print <em>Hokusai</em><br>yourself', 'Find the <em>block order</em><br>Japanese woodblock puzzle', 'Rub with the baren<br>and layer the colors', 'Hokusai, Hiroshige, Sharaku<br>20 <em>ukiyo-e</em> masterpieces', 'Collect every <em>Japanese print</em><br>you finish'],
+};
 const DIR = __dirname;
 const FONTS = {
   latin: ['Noto Serif', 'Noto+Serif:wght@700;800'],
@@ -50,8 +55,10 @@ function splitTitle(t){if(t.startsWith('浮世絵職人 - '))return ['浮世絵�
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   const wave = b64('/home/user/ukiyoe/assets/fresh/kanagawa.jpg', 'jpeg');
   for (const loc of only) {
-    const c = L[loc], fam = FONTS[c.font][0], dir = c.rtl ? 'rtl' : 'ltr';
-    const out = path.join(ROOT, loc, 'images'); fs.mkdirSync(path.join(out, 'phoneScreenshots'), { recursive: true });
+    const c = L[loc]; const sj = path.join(DIR, 'copy', loc + '.json');
+    if (fs.existsSync(sj)) { const j = JSON.parse(fs.readFileSync(sj, 'utf8')); c.caps = j.caps; c.sub = j.fgSub; } else c.caps = JA_EN[loc];
+    const fam = FONTS[c.font][0], dir = c.rtl ? 'rtl' : 'ltr';
+    const out = path.join(ROOT, loc); fs.mkdirSync(path.join(out, 'screenshots'), { recursive: true });
     // スクリーンショット
     if (c.caps) for (let i = 0; i < 5; i++) {
       await p.setViewportSize({ width: 1080, height: 1920 });
@@ -62,10 +69,10 @@ function splitTitle(t){if(t.startsWith('浮世絵職人 - '))return ['浮世絵�
         .cap{position:absolute;top:56px;left:40px;right:40px;height:240px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.3;color:#2a211b}
         .cap em{font-style:normal;color:#c0392b}
         .ph{position:absolute;left:50%;top:330px;transform:translateX(-50%);height:1520px;border-radius:44px;border:14px solid #2a211b;box-shadow:0 30px 70px rgba(60,30,10,.35)}
-        </style></head><body><div class="s"><div class="cap"><div id="t">${c.caps[i]}</div></div><img class="ph" src="${b64(path.join(DIR, `raw_${i + 1}.png`))}"></div></body></html>`, { waitUntil: 'networkidle' });
+        </style></head><body><div class="s"><div class="cap"><div id="t">${c.caps[i]}</div></div><img class="ph" src="${b64(path.join(DIR, 'raw', `${CODE[loc]}_${i + 1}.png`))}"></div></body></html>`, { waitUntil: 'networkidle' });
       await p.evaluate(async () => { await document.fonts.ready; const t = document.getElementById('t'), box = t.parentElement; let s = 72; t.style.fontSize = s + 'px'; while ((t.scrollWidth > box.clientWidth || t.offsetHeight > box.clientHeight) && s > 40) { s -= 2; t.style.fontSize = s + 'px'; } });
       await p.waitForTimeout(150);
-      await p.screenshot({ path: path.join(out, 'phoneScreenshots', `${i + 1}.png`) });
+      await p.screenshot({ path: path.join(out, 'screenshots', `${i + 1}.jpg`), type: 'jpeg', quality: 90 });
     }
     // フィーチャーグラフィック 1024x500
     await p.setViewportSize({ width: 1024, height: 500 });
@@ -82,7 +89,7 @@ function splitTitle(t){if(t.startsWith('浮世絵職人 - '))return ['浮世絵�
       p b{color:#c0392b}</style>${link('ja')}</head><body><div class="f"><img class="w" src="${wave}"><div class="t"><div class="seal">浮</div><h1 id="h">${splitTitle(c.title)}</h1><p>${c.sub}</p></div></div></body></html>`, { waitUntil: 'networkidle' });
     await p.evaluate(async () => { await document.fonts.ready; const h = document.getElementById('h'); let s = 60; h.style.fontSize = s + 'px'; const lh = () => parseFloat(getComputedStyle(h).lineHeight); while ((h.scrollWidth > h.clientWidth || h.offsetHeight > lh() * h.children.length + 2) && s > 24) { s -= 2; h.style.fontSize = s + 'px'; } });
     await p.waitForTimeout(150);
-    await p.screenshot({ path: path.join(out, 'featureGraphic.png') });
+    await p.screenshot({ path: path.join(out, 'feature-graphic.png') });
     console.log('done', loc);
   }
   await b.close();

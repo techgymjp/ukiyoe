@@ -80,7 +80,7 @@ body[data-screen="screen-title"] .steps, body[data-screen="screen-gallery"] .ste
 .stage-wrap { position: relative; display: grid; place-items: center; min-height: 0; height: 100%; }
 #cv { display: block; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-radius: 4px; box-shadow: 0 6px 24px rgba(40,25,10,.35); cursor: crosshair; }
 #toast { position: absolute; top: 14px; left: 50%; transform: translate(-50%, -10px); opacity: 0; pointer-events: none;
-  background: rgba(36,32,29,.9); color: var(--paper); padding: 8px 18px; border-radius: 20px; font-size: 16px; font-weight: 700; transition: .2s; white-space: nowrap; }
+  background: rgba(36,32,29,.9); color: var(--paper); padding: 8px 18px; border-radius: 20px; font-size: 16px; font-weight: 700; transition: .2s; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #toast.good { background: rgba(31,58,104,.94); }
 #toast.bad { background: rgba(168,52,34,.94); }
@@ -145,7 +145,8 @@ body[data-screen="screen-title"] .steps, body[data-screen="screen-gallery"] .ste
 
 /* 画廊 */
 #screen-gallery, #screen-zukan { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; }
-.gal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.gal-head .sec { min-width: 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
 .gallery figure { margin: 0; background: #3a332c; padding: 12px 12px 0; border-radius: 6px; cursor: zoom-in; }
 .gallery img { width: 100%; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
@@ -338,10 +339,15 @@ body.playing .pausebtn { display: block; }
 /* 狭い画面では上部の「図鑑」は出さない（タイトル画面のボタンから開く） */
 @media (max-width: 480px) { #btn-zukan { display: none; } }
 .lang-link { text-align: center; margin: 10px 0 0; font-size: 14px; }
-.lang-link a { color: var(--ink2); }
-/* 英語表示：和文用の字間をやめて読みやすく */
-html[lang="en"] .sec, html[lang="en"] .panel h2, html[lang="en"] .howto-main h1, html[lang="en"] .overlay-box h2 { letter-spacing: .02em; }
-html[lang="en"] .panel h2 { font-size: 22px; }
-html[lang="en"] .sec small { white-space: nowrap; letter-spacing: 0; }
+.lang-select { font: inherit; font-size: 15px; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fffaf0; color: var(--ink); }
+/* 日本語以外：和文用の字間をやめて読みやすく */
+html:not([lang="ja"]) .sec, html:not([lang="ja"]) .panel h2, html:not([lang="ja"]) .howto-main h1, html:not([lang="ja"]) .overlay-box h2 { letter-spacing: .02em; }
+html:not([lang="ja"]) .panel h2 { font-size: 22px; }
+html:not([lang="ja"]) .sec small { white-space: nowrap; letter-spacing: 0; }
+html:not([lang="ja"]) .panel, html:not([lang="ja"]) .howto-main { overflow-wrap: anywhere; }
+/* 右から左の言語（アラビア語）でも、版木をめくる ◀ ▶ と点の並びは左右そのまま */
+html[dir="rtl"] .cand, html[dir="rtl"] .cand-dots { direction: ltr; }
+html[dir="rtl"] .cand-card span { direction: rtl; }
+html[dir="rtl"] .hero h1, html[dir="rtl"] .brand { direction: ltr; }
 .store-link { text-align: center; margin: 8px 0 0; font-size: 14px; font-weight: 700; }
 .store-link a { color: var(--shu-d); }

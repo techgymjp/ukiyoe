@@ -3,7 +3,7 @@
 const R = (() => {
   const M = 18, CELL = 8, NW = 160, NH = 160;
   const dims = d => { const W = d.w || 400, H = d.h || 600; return { W, H, GW: W / CELL, GH: H / CELL }; };
-  const FONT = '"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
+  const FONT = (window.I18N && I18N.font ? `"${I18N.font}",` : '') + '"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
   const mk = U.canvas;
   const cache = new Map();
   const cached = (k, fn) => { if (!cache.has(k)) cache.set(k, fn()); return cache.get(k); };
