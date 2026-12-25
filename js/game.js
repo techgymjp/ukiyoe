@@ -58,7 +58,8 @@
     if (sb.scrollWidth > sb.clientWidth + 1) sb.style.zoom = Math.max(0.6, sb.clientWidth / sb.scrollWidth).toFixed(3);
   }
   const PREF = 'ukiyoe-shokunin-progress';
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-ukiyoe/'; // シェアに付ける紹介記事のURL
+  const SHARE_URL = 'https://techgymjp.github.io/ukiyoe/'; // シェアに付ける Web 版（GitHub Pages）の URL
+  const SHARE_TAG = '#techgym';   // どの言語の共有文にも付けるハッシュタグ
   /* 進み具合：図の番号と、その図を始めた時点の総得点（途中の図はやり直しになるので、その図の得点は含めない） */
   function saveProgress(idx) {
     if (idx >= STAGES.length) return;
@@ -346,6 +347,7 @@
   /* シェア：アプリでは Android の共有メニュー、Web では共有 API か X（旧 Twitter） */
   async function share(text) {
     const url = SHARE_URL;
+    if (!text.includes(SHARE_TAG)) text = `${text} ${SHARE_TAG}`;
     const nativeShare = plugin('Share');
     if (nativeShare) { try { await nativeShare.share({ title: t('appName'), text, url, dialogTitle: t('share') }); } catch (e) { /* キャンセル */ } }
     else if (navigator.share) { try { await navigator.share({ title: t('appName'), text, url }); } catch (e) { /* キャンセル */ } }

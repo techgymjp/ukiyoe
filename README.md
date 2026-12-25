@@ -90,7 +90,13 @@ npm run android:sync
 
 ## GitHub Pages で公開
 
+Web 版は GitHub Pages で公開しています：https://techgymjp.github.io/ukiyoe/
+
 リポジトリの **Settings → Pages** で Source を `Deploy from a branch`、Branch を `main` / `/ (root)` にして保存します。
+
+クリア画面などのシェアボタンは、この Web 版の URL と、どの言語でも共有文の末尾に付くハッシュタグ `#techgym` を共有します（`js/game.js` の `SHARE_URL` と `SHARE_TAG`）。
+
+`vercel.json` は Vercel 用の設定です。Google Play と AdMob に登録済みの URL が Vercel を指している場合に備えて残してあります。
 
 ## 原画のクレジット
 

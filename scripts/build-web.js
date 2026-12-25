@@ -1,4 +1,4 @@
-// Web 版（Vercel / GitHub Pages）とアプリ（Android）に使うファイルを www/ にまとめる。アプリ用は --app を付ける
+// Web 版（GitHub Pages。Vercel にも同じものを出せる）とアプリ（Android）に使うファイルを www/ にまとめる。アプリ用は --app を付ける
 const fs = require('fs');
 const path = require('path');
 
